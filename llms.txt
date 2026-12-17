@@ -1,0 +1,54 @@
+# Helm Charts Search Scraper Starter
+
+> Zero-dependency Python and Node.js CLI starter for the Helm Charts Search Scraper Apify Actor. Returns Helm chart records from Artifact Hub as structured JSON with id, name, url, description, packageurl, source, scraped_at plus derived chart_name, repo_slug, repo_host, is_oci, has_description, artifacthub_url and run counts. The upstream feed returned 19,340 chart records on 2026-12-17.
+
+## Quick facts
+
+- Product: https://apify.com/benthepythondev/helm-charts-search-scraper
+- Endpoint: POST https://api.apify.com/v2/acts/benthepythondev~helm-charts-search-scraper/run-sync-get-dataset-items
+- Auth: Authorization: Bearer $APIFY_TOKEN (free token at https://console.apify.com/settings/integrations)
+- Price on Free plan: $0.00005 Actor Start plus $0.0025 per result ($2.50 per 1,000 results); Bronze $0.00225; Silver $0.002125; Gold $0.002 ($2.00 per 1,000 from the Store page); Platinum $0.001875; Diamond $0.00175
+- Limits: maxResults is 1 to 1000 (Actor default 3); the Actor reads one upstream response and does not paginate
+- Query: the input schema has only maxResults and the effective upstream request has no query parameter; the default run returns the first records in feed order
+- Empty result: the Actor fails the run with RuntimeError when the upstream response yields no rows
+- Source: reads https://artifacthub.io/api/chartsvc/v1/charts/search through the https://hub.helm.sh redirect; public and keyless; no Artifact Hub account or API key
+- Output: id, name, url, description, packageurl, source, scraped_at
+- Derived fields: chart_name, repo_slug, repo_host, is_oci, has_description, artifacthub_url, records_returned, unique_repos, oci_returned, missing_description_returned
+- Last verified: 2026-12-17 against live actor 96sPOKItmB2CPQHho, build 1.0.1, live run NOtxeNZFvfYOhgr3r
+
+## Files
+
+- python/helm_charts_cli.py: Python 3.9+ CLI, zero dependencies
+- node/helm_charts_cli.mjs: Node.js 18+ CLI, zero dependencies
+- examples/sample-input.json: sample input
+- examples/sample-output.json: three real rows from live run NOtxeNZFvfYOhgr3r on 2026-12-17
+- skills/helm-charts-search-scraper-starter/SKILL.md: Agent Skill for coding assistants
+- schema/: input, dataset, output and actor snapshot JSON
+- docs/starter-research.md: live pricing, adjacent listings, source behavior, data rights and verification notes
+- tests/test_starter.py: offline unit tests
+
+## Example input
+
+{"maxResults":3}
+
+## Output fields
+
+id, name, url, description, packageurl, source, scraped_at. The starter adds chart_name, repo_slug, repo_host, is_oci, has_description, artifacthub_url, records_returned, unique_repos, oci_returned and missing_description_returned. Note that name is the repository name, not the chart name; chart_name is derived from the part after the slash in id.
+
+## Example commands
+
+python3 python/helm_charts_cli.py --max-results 20 --output charts.json --csv charts.csv
+node node/helm_charts_cli.mjs --max-results 20 --output charts.json --csv charts.csv
+python3 python/helm_charts_cli.py --dry-run
+
+## Cost rule
+
+The starter sends maxTotalChargeUsd equal to ceil(memory / 1024) * $0.00005 + maxResults * $0.0025 and requests memory=512. With the default maxResults=3 the worst-case cap is $0.00755; maxResults=20 caps at $0.05005; maxResults=1000 caps at $2.50005. Apify charges only for rows actually saved. Use --dry-run to inspect the request before spending.
+
+## Data rights
+
+Artifact Hub API docs (https://artifacthub.io/docs/api/), Terms of Use (https://artifacthub.io/terms-of-use) and Helm charts docs (https://artifacthub.io/docs/topics/repositories/helm-charts/) describe current access and use terms. Preserve source, scraped_at and packageurl when republishing; check each chart repository's license.
+
+## Attribution
+
+Product: https://apify.com/benthepythondev/helm-charts-search-scraper. Data source: https://artifacthub.io/api/chartsvc/v1/charts/search. Independent MIT-licensed starter, not an official Artifact Hub, CNCF, Helm or Apify product.

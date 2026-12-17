@@ -1,0 +1,56 @@
+{
+  "actor": {
+    "id": "96sPOKItmB2CPQHho",
+    "fullName": "benthepythondev/helm-charts-search-scraper",
+    "title": "Helm Charts Search Scraper",
+    "url": "https://apify.com/benthepythondev/helm-charts-search-scraper"
+  },
+  "pricing": {
+    "apify-actor-start": {
+      "FREE": 5e-05,
+      "BRONZE": 4.5e-05,
+      "SILVER": 4.25e-05,
+      "GOLD": 4e-05,
+      "PLATINUM": 3.75e-05,
+      "DIAMOND": 3.5e-05
+    },
+    "apify-default-dataset-item": {
+      "FREE": 0.0025,
+      "BRONZE": 0.00225,
+      "SILVER": 0.002125,
+      "GOLD": 0.002,
+      "PLATINUM": 0.001875,
+      "DIAMOND": 0.00175
+    }
+  },
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 300,
+    "memoryMbytes": 512
+  },
+  "sampleRun": {
+    "runId": "NOtxeNZFvfYOhgr3r",
+    "datasetId": "XeuP392d1yJ4VewiX",
+    "input": {
+      "maxResults": 3
+    },
+    "startedAt": "2026-12-17T01:17:16.905Z",
+    "finishedAt": "2026-12-17T01:17:21.072Z",
+    "status": "SUCCEEDED",
+    "buildId": "biaoRGcDetjfJcfJw",
+    "buildNumber": "1.0.1",
+    "rows": 3
+  },
+  "emptyResultBehavior": {
+    "behavior": "run_failed",
+    "detail": "The Actor raises RuntimeError when the upstream response yields no rows."
+  },
+  "upstream": {
+    "url": "https://artifacthub.io/api/chartsvc/v1/charts/search",
+    "redirectFrom": "https://hub.helm.sh/api/chartsvc/v1/charts/search",
+    "recordsObserved": 19340,
+    "queryParametersSent": false,
+    "observedAt": "2026-12-17"
+  },
+  "verifiedAt": "2026-12-17"
+}
